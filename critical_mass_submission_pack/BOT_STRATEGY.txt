@@ -1,0 +1,18 @@
+This bot implements a high-performance Minimax search with Alpha-Beta pruning, optimized for Python 3.
+
+### Core Strategic Features:
+
+1. **Board Representation**: Uses a flattened list (1D array) instead of nested lists. This significantly reduces indexing overhead in Python, allowing for deeper search within the 1-second limit.
+2. **Opening Book**: Hardcoded corner-priority moves for the first phases of the game to ensure optimal positioning without consuming search time.
+3. **Transposition Table**: Implements a global cache using Zobrist-like hashing of board states. This avoids redundant calculations for symmetric or transposed positions, effectively doubling the search depth in complex late-game scenarios.
+4. **Iterative Deepening**: Real-time management using `time.perf_counter()`. The bot explores increasingly deeper levels of the game tree until the 0.9s threshold, at which point it returns the best move found so far.
+5. **Move Ordering (Killer Heuristic)**: Prioritizes 'killer moves' (moves that caused beta cutoffs at the same depth in previous branches) and high-value cells (corners, edges, and near-critical cells).
+6. **Dynamic Heuristic Engine**:
+   - **Cell Advantage**: Weighting current cell ownership.
+   - **Orb Count**: Tracking total mass control.
+   - **Critical Pressure**: Identifying and neutralizing enemy near-critical cells.
+   - **Positional Awareness**: Permanent bonus for Corners and Edges.
+
+### Execution Plan:
+- The bot explores depths of 6-12 depending on board complexity.
+- It prioritizes stability in the early game and aggressive chain reactions in the late game.

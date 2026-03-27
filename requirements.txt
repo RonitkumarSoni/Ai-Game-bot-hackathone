@@ -1,0 +1,3 @@
+composio-core
+anthropic
+python-dotenv

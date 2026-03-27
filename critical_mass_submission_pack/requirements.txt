@@ -1,0 +1,5 @@
+numpy>=1.26.0
+pandas>=2.2.0
+# Optional, allowed by rulebook but not required by the starter bot:
+# torch>=2.2.0
+# tensorflow>=2.15.0
